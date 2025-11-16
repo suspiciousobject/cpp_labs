@@ -1,0 +1,2 @@
+/usr/bin/ar qc libnewton_lib.a CMakeFiles/newton_lib.dir/newton.cpp.o
+/usr/bin/ranlib libnewton_lib.a

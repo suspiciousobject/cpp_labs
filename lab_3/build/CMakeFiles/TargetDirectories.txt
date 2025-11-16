@@ -1,0 +1,10 @@
+/home/nosferatu/env/labs/CPP/lab3/build/CMakeFiles/newton_lib.dir
+/home/nosferatu/env/labs/CPP/lab3/build/CMakeFiles/tests_catch.dir
+/home/nosferatu/env/labs/CPP/lab3/build/CMakeFiles/tests_gtest.dir
+/home/nosferatu/env/labs/CPP/lab3/build/CMakeFiles/test.dir
+/home/nosferatu/env/labs/CPP/lab3/build/CMakeFiles/edit_cache.dir
+/home/nosferatu/env/labs/CPP/lab3/build/CMakeFiles/rebuild_cache.dir
+/home/nosferatu/env/labs/CPP/lab3/build/CMakeFiles/list_install_components.dir
+/home/nosferatu/env/labs/CPP/lab3/build/CMakeFiles/install.dir
+/home/nosferatu/env/labs/CPP/lab3/build/CMakeFiles/install/local.dir
+/home/nosferatu/env/labs/CPP/lab3/build/CMakeFiles/install/strip.dir

@@ -1,0 +1,1 @@
+/usr/bin/c++ -Wl,--dependency-file=CMakeFiles/tests_gtest.dir/link.d CMakeFiles/tests_gtest.dir/gtest_newton.cpp.o -o tests_gtest  libnewton_lib.a /usr/lib/libgtest_main.so.1.17.0 /usr/lib/libgtest.so.1.17.0

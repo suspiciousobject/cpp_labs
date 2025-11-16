@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/nosferatu/env/labs/cpp/lab2/build/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

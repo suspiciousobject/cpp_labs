@@ -1,0 +1,4 @@
+tests_catch 3 0.00166925
+tests_gtest 2 0
+---
+tests_gtest

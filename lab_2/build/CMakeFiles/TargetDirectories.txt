@@ -1,0 +1,4 @@
+/home/nosferatu/env/labs/cpp/lab2/build/CMakeFiles/utils.dir
+/home/nosferatu/env/labs/cpp/lab2/build/CMakeFiles/lab2_main.dir
+/home/nosferatu/env/labs/cpp/lab2/build/CMakeFiles/edit_cache.dir
+/home/nosferatu/env/labs/cpp/lab2/build/CMakeFiles/rebuild_cache.dir

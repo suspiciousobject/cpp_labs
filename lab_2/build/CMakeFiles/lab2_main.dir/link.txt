@@ -1,0 +1,1 @@
+/usr/bin/c++ -Wl,--dependency-file=CMakeFiles/lab2_main.dir/link.d CMakeFiles/lab2_main.dir/main.cpp.o -o lab2_main  -Wl,-rpath,/home/nosferatu/env/labs/cpp/lab2/build libutils.so

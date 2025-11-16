@@ -1,0 +1,62 @@
+Start testing: Oct 22 17:25 MSK
+----------------------------------------------------------
+1/2 Testing: tests_catch
+1/2 Test: tests_catch
+Command: "/home/nosferatu/env/labs/CPP/lab3/build/tests_catch"
+Directory: /home/nosferatu/env/labs/CPP/lab3/build
+"tests_catch" start time: Oct 22 17:25 MSK
+Output:
+----------------------------------------------------------
+Randomness seeded to: 2437563496
+===============================================================================
+All tests passed (3 assertions in 3 test cases)
+
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"tests_catch" end time: Oct 22 17:25 MSK
+"tests_catch" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/2 Testing: tests_gtest
+2/2 Test: tests_gtest
+Command: "/home/nosferatu/env/labs/CPP/lab3/build/tests_gtest"
+Directory: /home/nosferatu/env/labs/CPP/lab3/build
+"tests_gtest" start time: Oct 22 17:25 MSK
+Output:
+----------------------------------------------------------
+Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+[==========] Running 3 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 3 tests from NewtonMethodTest
+[ RUN      ] NewtonMethodTest.QuadraticEquation
+[       OK ] NewtonMethodTest.QuadraticEquation (0 ms)
+[ RUN      ] NewtonMethodTest.CubicEquation
+/home/nosferatu/env/labs/CPP/lab3/gtest_newton.cpp:20: Failure
+The difference between root and -1.5213797 is 3.0427594068045751, which exceeds 1e-5, where
+root evaluates to 1.5213797068045751,
+-1.5213797 evaluates to -1.5213797, and
+1e-5 evaluates to 1.0000000000000001e-05.
+
+[  FAILED  ] NewtonMethodTest.CubicEquation (0 ms)
+[ RUN      ] NewtonMethodTest.SineEquation
+[       OK ] NewtonMethodTest.SineEquation (0 ms)
+[----------] 3 tests from NewtonMethodTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 3 tests from 1 test suite ran. (0 ms total)
+[  PASSED  ] 2 tests.
+[  FAILED  ] 1 test, listed below:
+[  FAILED  ] NewtonMethodTest.CubicEquation
+
+ 1 FAILED TEST
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Failed.
+"tests_gtest" end time: Oct 22 17:25 MSK
+"tests_gtest" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Oct 22 17:25 MSK
