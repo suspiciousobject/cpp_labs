@@ -1,103 +1,113 @@
-/* Custom manipulators.
- * @file
- * @date 2018-08-05
- * @author Anonymous
- */
+#ifndef IOMANIP_HPP
+#define IOMANIP_HPP
 
-#ifndef __IOMANIP_HPP__
-#define __IOMANIP_HPP__
+#include <iostream>
 
-#include <iostream> 
 
-// endm manipulator
+// Функция-манипулятор. 
+// Вызывается автоматически при: std::cout << endm;
 inline std::ostream& endm(std::ostream& os) 
 {
-    os << "[eol]\n";    // Вызов оператора << для потока os с строкой "[eol]\n"
-    return os;          // Возврат ссылки на поток для цепочки операторов
+    os << "[eol]\n";    // Выводим в поток маркер конца строки и перенос
+    return os;          // Возвращаем поток, чтобы цепочка вывода (<<) могла продолжаться
 }
 
-// squares manipulator
-struct squares_manipulator
-{
-    template<typename T> 
-    friend std::ostream& operator<<(std::ostream& os, const squares_manipulator& manip)
-    {
-        return os;
-    }
-};
 
-class squares_wrapper // Объявление класса-обёртки (прокси объект)
+// Пустая структура-метка. Нужна только для того, чтобы перегрузка оператора <<
+// могла отличить наш манипулятор от других типов данных.
+struct squares_tag {};
+
+// Прокси-класс (обертка).
+// Этот объект временно создается, когда мы пишем: std::cout << squares
+class squares_proxy 
 {
 public:
-    squares_wrapper(std::ostream& os) : os_(os) {} // Конструктор, инициализирует ссылку на поток
+    // Конструктор принимает поток (например, cout) и запоминает его.
+    // explicit запрещает неявные преобразования типов.
+    explicit squares_proxy(std::ostream& os) : os_(os) {}
     
+    // Шаблонный оператор вывода. Срабатывает при: (std::cout << squares) << VALUE
+    // VALUE попадает сюда как аргумент value.
     template<typename T>
-    std::ostream& operator<<(const T& value) // Перегрузка оператора <<
+    std::ostream& operator<<(const T& value) 
     {
-        os_ << "[" << value << "]"; // Обрамляет значение в квадратные скобки
-        return os_;                 // Возвращает поток
+        os_ << "[" << value << "]"; // Выводим значение, обернутое в скобки, в запомненный поток
+        return os_;                 // Возвращаем исходный поток (std::cout), завершая работу прокси
     }
     
 private:
-    std::ostream& os_; // Ссылка на выходной поток
+    std::ostream& os_; // Ссылка на поток, в который мы будем писать
 };
 
-inline squares_wrapper operator<<(std::ostream& os, const squares_manipulator&) // Оператор вывода для манипулятора
+// Оператор, который "ловит" манипулятор squares в потоке.
+// Срабатывает при: std::cout << squares
+inline squares_proxy operator<<(std::ostream& os, const squares_tag&) 
 {
-    return squares_wrapper(os); // Создаёт и возвращает объект-обёртку
+    return squares_proxy(os); // Создаем и возвращаем временный объект-обертку
 }
 
-static squares_manipulator squares; // Создаёт глобальный объект для использования
+// Глобальный объект-манипулятор.
+// inline constexpr гарантирует, что объект будет создан один раз
+// и будет доступен во всех файлах, подключивших этот заголовок.
+inline constexpr squares_tag squares; 
 
-// add manipulator
-struct add_manipulator
-{
-    template<typename T>
-    friend std::ostream& operator<<(std::ostream& os, const add_manipulator& manip)
-    {
-        return os;
-    }
-};
+// Пустая структура-метка для манипулятора сложения.
+struct add_tag {};
 
-class add_wrapper // Объявление класса-обёртки (прокси класс)
+// Прокси-класс (обертка).
+// Срабатывает первым, когда мы пишем: std::cout << add
+class add_proxy 
 {
 public:
-    add_wrapper(std::ostream& os) : os_(os) {} // Конструктор
+    // Конструктор запоминает поток
+    explicit add_proxy(std::ostream& os) : os_(os) {}
     
+    // Вложенный класс для второго этапа.
+    // Он создается, когда мы получаем ПЕРВОЕ слагаемое.
     template<typename T>
-    class add_wrapper_second // Вложенный класс для хранения первого значения
+    class add_proxy_second 
     {
     public:
-        add_wrapper_second(std::ostream& os, const T& first) : os_(os), first_(first) {}
-        // Конструктор сохраняет поток и первое значение
+        // Конструктор запоминает поток и первое значение
+        add_proxy_second(std::ostream& os, const T& first) 
+            : os_(os), first_(first) {}
 
+        // Оператор для приема ВТОРОГО слагаемого.
+        // Срабатывает при: (... << 5) << 10
         template<typename U>
         std::ostream& operator<<(const U& second)
         {
-            os_ << (first_ + second); // Выводит сумму первого и второго значения
-            return os_;               // Возвращает поток
+            os_ << (first_ + second); // Складываем запомненное первое и новое второе, выводим результат
+            return os_;               // Возвращаем поток, работа манипулятора завершена
         }
         
     private:
         std::ostream& os_;  // Ссылка на поток
-        T first_;           // Сохранённое первое значение
+        const T& first_;    // Ссылка (или копия) на первое слагаемое. 
+                            // const T& безопасен, так как все происходит в одном выражении (temporary lifetime extension)
     };
     
+    // Оператор приема ПЕРВОГО слагаемого.
+    // Срабатывает при: (std::cout << add) << 5
     template<typename T>
-    add_wrapper_second<T> operator<<(const T& first) 
+    add_proxy_second<T> operator<<(const T& first) 
     {
-        return add_wrapper_second<T>(os_, first); // Создаёт объект с сохранённым первым значением
+        // Создаем объект второго этапа, передавая ему поток и первое число
+        return add_proxy_second<T>(os_, first); 
     }
     
 private:
     std::ostream& os_; // Ссылка на поток
 };
 
-inline add_wrapper operator<<(std::ostream& os, const add_manipulator&)  // Оператор вывода для манипулятора сложения
+// Оператор, который "ловит" манипулятор add.
+// Срабатывает при: std::cout << add
+inline add_proxy operator<<(std::ostream& os, const add_tag&) 
 {
-    return add_wrapper(os); // Создаёт и возвращает обёртку
+    return add_proxy(os); // Возвращаем первый прокси-объект
 }
 
-static add_manipulator add; // Глобальный объект для использования
+// Глобальный объект-манипулятор add.
+inline constexpr add_tag add;
 
-#endif // __IOMANIP_HPP__
+#endif // IOMANIP_HPP

@@ -1,0 +1,9 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/nosferatu/env/labs/CPP/lab_4/build/cmake_install.cmake",
+		"/home/nosferatu/env/labs/CPP/lab_4/build/_deps/catch2-build/cmake_install.cmake",
+		"/home/nosferatu/env/labs/CPP/lab_4/build/_deps/catch2-build/src/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

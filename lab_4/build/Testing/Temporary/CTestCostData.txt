@@ -1,0 +1,4 @@
+iomanip::simple 1 0.00298945
+iomanip::one_operand 1 0.00437895
+iomanip::two_operands 1 0.00384914
+---

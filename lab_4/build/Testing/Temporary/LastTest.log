@@ -1,0 +1,63 @@
+Start testing: Nov 19 05:55 MSK
+----------------------------------------------------------
+1/3 Testing: iomanip::simple
+1/3 Test: iomanip::simple
+Command: "/home/nosferatu/env/labs/CPP/lab_4/build/tests_iomanip" "iomanip::simple"
+Directory: /home/nosferatu/env/labs/CPP/lab_4/build
+"iomanip::simple" start time: Nov 19 05:55 MSK
+Output:
+----------------------------------------------------------
+Filters: "iomanip::simple"
+Randomness seeded to: 994973036
+===============================================================================
+All tests passed (1 assertion in 1 test case)
+
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"iomanip::simple" end time: Nov 19 05:55 MSK
+"iomanip::simple" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/3 Testing: iomanip::one_operand
+2/3 Test: iomanip::one_operand
+Command: "/home/nosferatu/env/labs/CPP/lab_4/build/tests_iomanip" "iomanip::one_operand"
+Directory: /home/nosferatu/env/labs/CPP/lab_4/build
+"iomanip::one_operand" start time: Nov 19 05:55 MSK
+Output:
+----------------------------------------------------------
+Filters: "iomanip::one_operand"
+Randomness seeded to: 697186736
+===============================================================================
+All tests passed (1 assertion in 1 test case)
+
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"iomanip::one_operand" end time: Nov 19 05:55 MSK
+"iomanip::one_operand" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/3 Testing: iomanip::two_operands
+3/3 Test: iomanip::two_operands
+Command: "/home/nosferatu/env/labs/CPP/lab_4/build/tests_iomanip" "iomanip::two_operands"
+Directory: /home/nosferatu/env/labs/CPP/lab_4/build
+"iomanip::two_operands" start time: Nov 19 05:55 MSK
+Output:
+----------------------------------------------------------
+Filters: "iomanip::two_operands"
+Randomness seeded to: 3676290807
+===============================================================================
+All tests passed (3 assertions in 1 test case)
+
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"iomanip::two_operands" end time: Nov 19 05:55 MSK
+"iomanip::two_operands" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Nov 19 05:55 MSK

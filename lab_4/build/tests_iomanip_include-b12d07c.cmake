@@ -1,0 +1,5 @@
+if(EXISTS "/home/nosferatu/env/labs/CPP/lab_4/build/tests_iomanip_tests-b12d07c.cmake")
+  include("/home/nosferatu/env/labs/CPP/lab_4/build/tests_iomanip_tests-b12d07c.cmake")
+else()
+  add_test(tests_iomanip_NOT_BUILT-b12d07c tests_iomanip_NOT_BUILT-b12d07c)
+endif()

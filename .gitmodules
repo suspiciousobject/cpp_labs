@@ -1,0 +1,3 @@
+[submodule "lab_5/vendor/Catch2"]
+	path = lab_5/vendor/Catch2
+	url = https://github.com/catchorg/Catch2.git
